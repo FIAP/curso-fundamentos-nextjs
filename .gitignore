@@ -1,0 +1,2 @@
+# Ignore node_modules folders recursively
+**/node_modules/
