@@ -9,7 +9,7 @@ presentation:
 
 ## Fetching Data — Visão Geral
 
-Nesta seção veremos como buscar dados em Server e Client Components, como usar streaming com Suspense e como organizar fetches (sequencial, paralelo, preload).
+Nesta seção veremos como buscar dados em Server e Client Components.
 
 <!-- slide -->
 
@@ -129,6 +129,8 @@ export default function Posts({
 - **Estados prontos**: `data`, `error`, `isLoading` sem configuração extra
 - **Deduplica requisições**: múltiplas chamadas com mesma chave = uma única requisição
 
+<!-- slide -->
+
 ### Client Libraries (ex.: SWR)
 
 Exemplo com SWR em um Client Component:
@@ -171,6 +173,8 @@ export default function BlogPage() {
 **Analogia**: Como assistir Netflix — você começa a ver o filme enquanto o resto ainda está "baixando", ao invés de esperar o download completo.
 
 **No Next.js**: partes da página são enviadas conforme ficam prontas, melhorando a percepção de velocidade.
+
+<!-- slide -->
 
 ### Streaming e loading.js
 
@@ -223,7 +227,10 @@ export default function Dashboard() {
   );
 }
 ```
+- 
 
+
+<!-- slide -->
 ### Suspense granular
 
 Use `<Suspense>` para fazer streaming granular (por seções da página):
@@ -306,6 +313,8 @@ export default async function Page({
 **Exemplo prático**: Enquanto você verifica se um item está disponível, já começa a carregar os detalhes do item em paralelo. Se estiver disponível, os dados já estarão prontos!
 
 **Como funciona**: Chame a função de fetch (mas sem `await`) → ela inicia em background → quando precisar dos dados, eles provavelmente já estarão carregados.
+
+<!-- slide -->
 
 ### Preloading
 
